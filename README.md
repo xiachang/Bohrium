@@ -1,6 +1,6 @@
 # magpie-bohrium-gateway
 
-把 **Bohrium 模型网关（[coding-plan.dp.tech](https://coding-plan.dp.tech/)）** 接入 [magpie](https://usemagpie.ai)。供应商 ID 为 `bohrium`，可与 `magpie-bohr`（ID 为 `bohr`，走桌面端 Sigma 通道）同时安装。
+把 **Bohrium 模型网关（[coding-plan.dp.tech](https://coding-plan.dp.tech/)）** 接入 [magpie](https://usemagpie.ai)。供应商 ID 为 `bohrium`。
 
 本插件走 Bohrium 官方模型网关，不硬编码模型清单：
 
@@ -107,18 +107,6 @@ API Key 账号显示光子与账户余额；余额接口不可用时只显示错
 - **直接粘贴 Cookie 的账号在 magpie 里以 API Key 类型保存**：账号名会显示为 Key 尾号；同一用户如果拿到新的 `brmToken` 再粘贴，可能被 magpie 当成新账号。需要按 `user_id` 稳定替换账号时，请使用「浏览器登录 Bohrium」。
 - **API Key 账号看不到套餐窗口**：只能读取光子与账户余额；完整套餐余量需要 Cookie 账号。
 - **上下文上限**：门户模型目录没有上下文长度字段时使用保守默认值，并在模型描述中标注；网关 `/models` 可用时以网关返回值为准。
-
-## 与 magpie-bohr 的区别
-
-| | `magpie-bohr`（`bohr`） | 本插件（`bohrium`） |
-|---|---|---|
-| 上游 | 桌面端 Sigma 通道 | coding-plan 官方模型网关 |
-| 模型 | 桌面端目录的固定子集 | 门户 + 网关实时完整目录 |
-| 登录 | 桌面端读取、浏览器回流、粘贴 brmToken | 浏览器 Cookie、粘贴 Cookie、AccessKey |
-| 套餐/用量 | 光子余额 | 套餐窗口、光子、人民币余额、用量明细入口 |
-| 推理鉴权 | `brmToken` | AccessKey 或套餐 Key，统一 Bearer |
-
-两者可以同时安装，互不覆盖。
 
 ## 开发与测试
 
